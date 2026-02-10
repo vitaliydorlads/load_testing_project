@@ -1,0 +1,16 @@
+server:
+  port: 5000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+        app_request_duration_seconds: true
+      percentiles:
+        http.server.requests: 0.95, 0.99
+        app_request_duration_seconds: 0.95, 0.99
